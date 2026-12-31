@@ -114,7 +114,7 @@ function updateCombo() {
     <div class="badge-line">🎖 当前探索等级：<strong>${badge}</strong>（已选 ${sortedSel.length} 科）</div>
   `;
 
-  const filtered = cases.filter(c => c.subjects.some(s => sel.includes(s)));
+  const filtered = cases.filter(c => c.subjects.every(s => sel.includes(s)));
   const grid = document.getElementById('cardGrid');
   grid.innerHTML = filtered.map(c => `
     <div class="card">
