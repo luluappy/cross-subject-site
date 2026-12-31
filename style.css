@@ -1,0 +1,156 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #f5f7fa;
+  color: #1a1a2e;
+  line-height: 1.6;
+}
+
+header {
+  background: linear-gradient(135deg, #1e3a5f, #2d6a4f);
+  color: white;
+  padding: 2.5rem 1rem;
+  text-align: center;
+}
+
+header h1 { font-size: 2rem; letter-spacing: 2px; }
+.subtitle { margin-top: 0.5rem; opacity: 0.85; font-size: 0.95rem; }
+
+main { max-width: 960px; margin: 0 auto; padding: 2rem 1rem; }
+
+section { margin-bottom: 2.5rem; }
+section h2 { font-size: 1.2rem; margin-bottom: 1rem; color: #1e3a5f; border-left: 4px solid #2d6a4f; padding-left: 0.75rem; }
+
+/* 学科组合器 */
+.subject-pills { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1.1rem;
+  background: white;
+  border: 2px solid #d0d7e2;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.95rem;
+}
+
+.pill:has(input:checked) {
+  border-color: #2d6a4f;
+  background: #e8f5ee;
+  font-weight: 600;
+}
+
+.pill input { accent-color: #2d6a4f; }
+
+.combo-output {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1e3a5f;
+  margin-bottom: 0.75rem;
+}
+
+.issue-box {
+  background: white;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  border-left: 5px solid #e76f51;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+/* 案例卡片 */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  transition: transform 0.15s;
+}
+
+.card:hover { transform: translateY(-3px); }
+
+.card h3 { font-size: 1rem; margin-bottom: 0.5rem; color: #1e3a5f; }
+
+.card p { font-size: 0.88rem; color: #444; margin-bottom: 0.75rem; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+
+.tag {
+  font-size: 0.75rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: #eef2f6;
+  color: #2d6a4f;
+  font-weight: 500;
+}
+
+/* 下载 */
+.download-buttons { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: #1e3a5f;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.btn:hover { background: #2d6a4f; }
+
+.hint { margin-top: 0.6rem; font-size: 0.82rem; color: #888; }
+
+/* 思维导图 */
+.map {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.map-node {
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  min-width: 120px;
+}
+
+.map-node span { display: block; font-weight: 400; font-size: 0.75rem; margin-top: 0.25rem; opacity: 0.85; }
+
+.politics { background: #fde2e4; color: #9b2226; }
+.tech { background: #dbeafe; color: #1e40af; }
+.geo { background: #d8f3dc; color: #1b4332; }
+.chinese { background: #fff3cd; color: #856404; }
+
+.map-arrow { font-size: 1.4rem; color: #999; }
+
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.82rem;
+  color: #888;
+}
+
+@media (max-width: 600px) {
+  header h1 { font-size: 1.5rem; }
+  .map { flex-direction: column; }
+  .map-arrow { transform: rotate(90deg); }
+}

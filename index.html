@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>跨学科议题工坊 · 高中政治 × 信息技术 × 地理 × 语文</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>跨学科议题工坊</h1>
+    <p class="subtitle">高中政治 · 信息技术 · 地理 · 语文 —— 自选组合，生成你的跨学科视角</p>
+  </header>
+
+  <main>
+    <!-- 学科组合器 -->
+    <section class="composer">
+      <h2>第一步：选择学科组合</h2>
+      <div class="subject-pills" id="subjectPills">
+        <label class="pill"><input type="checkbox" value="政治" checked> 政治</label>
+        <label class="pill"><input type="checkbox" value="信息技术" checked> 信息技术</label>
+        <label class="pill"><input type="checkbox" value="地理"> 地理</label>
+        <label class="pill"><input type="checkbox" value="语文"> 语文</label>
+      </div>
+      <div class="combo-output" id="comboOutput">
+        当前组合：政治 + 信息技术
+      </div>
+      <div class="issue-box" id="issueBox">
+        <strong>生成议题：</strong>人工智能时代，如何守护数据安全与国家安全？
+      </div>
+    </section>
+
+    <!-- 案例卡片区 -->
+    <section class="cases">
+      <h2>第二步：查看匹配的跨学科案例</h2>
+      <div class="card-grid" id="cardGrid">
+        <!-- 卡片由 JS 动态渲染 -->
+      </div>
+    </section>
+
+    <!-- 下载区 -->
+    <section class="downloads">
+      <h2>第三步：下载教学资源</h2>
+      <div class="download-buttons">
+        <a href="教案_跨学科议题工坊.docx" download class="btn">📄 下载教案（.docx）</a>
+        <a href="课件_跨学科议题工坊.pptx" download class="btn">📊 下载 PPT（.pptx）</a>
+      </div>
+      <p class="hint">文件需与网页放在同一文件夹内，点击即可下载。</p>
+    </section>
+
+    <!-- 思维导图 -->
+    <section class="mindmap">
+      <h2>跨学科逻辑图</h2>
+      <div class="map">
+        <div class="map-node politics">政治<br><span>价值引领 · 总体国家安全观</span></div>
+        <div class="map-arrow">→</div>
+        <div class="map-node tech">信息技术<br><span>技术解析 · 数据安全与AI伦理</span></div>
+        <div class="map-arrow">→</div>
+        <div class="map-node geo">地理<br><span>空间落地 · 资源分布与区域治理</span></div>
+        <div class="map-arrow">→</div>
+        <div class="map-node chinese">语文<br><span>表达论证 · 议题写作与公共说理</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>跨学科网站作业 · 高中政治主学科 · 交互式学科组合器</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
