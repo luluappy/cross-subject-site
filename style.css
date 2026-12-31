@@ -8,21 +8,20 @@ body {
 }
 
 header {
-  background: linear-gradient(135deg, #1e3a5f, #2d6a4f);
+  background: linear-gradient(135deg, #9b2226, #1e3a5f);
   color: white;
   padding: 2.5rem 1rem;
   text-align: center;
 }
 
 header h1 { font-size: 2rem; letter-spacing: 2px; }
-.subtitle { margin-top: 0.5rem; opacity: 0.85; font-size: 0.95rem; }
+.subtitle { margin-top: 0.5rem; opacity: 0.9; font-size: 0.95rem; }
 
 main { max-width: 960px; margin: 0 auto; padding: 2rem 1rem; }
 
 section { margin-bottom: 2.5rem; }
-section h2 { font-size: 1.2rem; margin-bottom: 1rem; color: #1e3a5f; border-left: 4px solid #2d6a4f; padding-left: 0.75rem; }
+section h2 { font-size: 1.2rem; margin-bottom: 1rem; color: #1e3a5f; border-left: 4px solid #9b2226; padding-left: 0.75rem; }
 
-/* 学科组合器 */
 .subject-pills { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
 
 .pill {
@@ -39,12 +38,12 @@ section h2 { font-size: 1.2rem; margin-bottom: 1rem; color: #1e3a5f; border-left
 }
 
 .pill:has(input:checked) {
-  border-color: #2d6a4f;
-  background: #e8f5ee;
+  border-color: #9b2226;
+  background: #fde2e4;
   font-weight: 600;
 }
 
-.pill input { accent-color: #2d6a4f; }
+.pill input { accent-color: #9b2226; }
 
 .combo-output {
   font-size: 1.05rem;
@@ -57,11 +56,38 @@ section h2 { font-size: 1.2rem; margin-bottom: 1rem; color: #1e3a5f; border-left
   background: white;
   border-radius: 12px;
   padding: 1rem 1.25rem;
-  border-left: 5px solid #e76f51;
+  border-left: 5px solid #9b2226;
   box-shadow: 0 2px 8px rgba(0,0,0,0.06);
 }
 
-/* 案例卡片 */
+.issue-main { font-size: 1.02rem; margin-bottom: 0.5rem; }
+
+.lens-line {
+  font-size: 0.88rem;
+  color: #333;
+  margin: 0.25rem 0;
+  padding-left: 0.5rem;
+  border-left: 3px solid #d0d7e2;
+}
+
+.warn-line {
+  margin-top: 0.6rem;
+  font-size: 0.88rem;
+  color: #b45309;
+  background: #fff3cd;
+  padding: 0.4rem 0.7rem;
+  border-radius: 6px;
+}
+
+.badge-line {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  color: #1e3a5f;
+  background: #eef2f6;
+  padding: 0.4rem 0.7rem;
+  border-radius: 6px;
+}
+
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -77,23 +103,26 @@ section h2 { font-size: 1.2rem; margin-bottom: 1rem; color: #1e3a5f; border-left
 }
 
 .card:hover { transform: translateY(-3px); }
-
 .card h3 { font-size: 1rem; margin-bottom: 0.5rem; color: #1e3a5f; }
-
 .card p { font-size: 0.88rem; color: #444; margin-bottom: 0.75rem; }
 
 .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-
 .tag {
   font-size: 0.75rem;
   padding: 0.15rem 0.55rem;
   border-radius: 999px;
   background: #eef2f6;
-  color: #2d6a4f;
+  color: #9b2226;
   font-weight: 500;
 }
 
-/* 下载 */
+.combo-download-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1e3a5f;
+  margin-bottom: 0.75rem;
+}
+
 .download-buttons { display: flex; flex-wrap: wrap; gap: 1rem; }
 
 .btn {
@@ -107,11 +136,15 @@ section h2 { font-size: 1.2rem; margin-bottom: 1rem; color: #1e3a5f; border-left
   transition: background 0.2s;
 }
 
-.btn:hover { background: #2d6a4f; }
+.btn:hover { background: #9b2226; }
+
+.btn.disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
 
 .hint { margin-top: 0.6rem; font-size: 0.82rem; color: #888; }
 
-/* 思维导图 */
 .map {
   display: flex;
   flex-wrap: wrap;

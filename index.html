@@ -13,7 +13,6 @@
   </header>
 
   <main>
-    <!-- 学科组合器 -->
     <section class="composer">
       <h2>第一步：选择学科组合</h2>
       <div class="subject-pills" id="subjectPills">
@@ -30,25 +29,21 @@
       </div>
     </section>
 
-    <!-- 案例卡片区 -->
     <section class="cases">
       <h2>第二步：查看匹配的跨学科案例</h2>
-      <div class="card-grid" id="cardGrid">
-        <!-- 卡片由 JS 动态渲染 -->
-      </div>
+      <div class="card-grid" id="cardGrid"></div>
     </section>
 
-    <!-- 下载区 -->
     <section class="downloads">
-      <h2>第三步：下载教学资源</h2>
+      <h2>第三步：下载当前组合专属资源</h2>
+      <p class="combo-download-label" id="downloadComboLabel">当前组合：政治 + 信息技术</p>
       <div class="download-buttons">
-        <a href="教案_跨学科议题工坊.docx" download class="btn">📄 下载教案（.docx）</a>
-        <a href="课件_跨学科议题工坊.pptx" download class="btn">📊 下载 PPT（.pptx）</a>
+        <a href="#" id="downloadDocBtn" download class="btn">📄 下载本组合教案（.docx）</a>
+        <a href="#" id="downloadPptBtn" download class="btn">📊 下载本组合 PPT（.pptx）</a>
       </div>
-      <p class="hint">文件需与网页放在同一文件夹内，点击即可下载。</p>
+      <p class="hint">下载文件会随你勾选的学科组合自动切换。</p>
     </section>
 
-    <!-- 思维导图 -->
     <section class="mindmap">
       <h2>跨学科逻辑图</h2>
       <div class="map">
@@ -64,7 +59,7 @@
   </main>
 
   <footer>
-    <p>跨学科网站作业 · 高中政治主学科 · 交互式学科组合器</p>
+    <p>跨学科议题工坊 · 四副眼镜看同一个世界 · 高中政治主学科</p>
   </footer>
 
   <script src="script.js"></script>

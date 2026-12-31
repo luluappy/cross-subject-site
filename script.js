@@ -49,7 +49,40 @@ const issueMap = {
   "政治,信息技术,地理,语文": "面对真实复杂的社会议题，四科视角如何协同发力？"
 };
 
+const lensHints = {
+  "政治": "【政治眼镜·价值红】定方向：国家安全、法治边界、人民立场。",
+  "信息技术": "【信息技术眼镜·机制蓝】析机制：数据链路、算法逻辑、技术风险。",
+  "地理": "【地理眼镜·空间绿】看落地：区域差异、资源分布、空间治理。",
+  "语文": "【语文眼镜·表达金】促表达：概念界定、论证结构、公共说理。"
+};
+
+const badges = {
+  0: "未佩戴眼镜的旁观者",
+  1: "见习观察员",
+  2: "跨学科分析员",
+  3: "协同研究员",
+  4: "全景洞察者"
+};
+
 const order = ["政治", "信息技术", "地理", "语文"];
+
+const resourceMap = {
+  "政治": { doc: "教案_政治.docx", ppt: "课件_政治.pptx" },
+  "信息技术": { doc: "教案_信息技术.docx", ppt: "课件_信息技术.pptx" },
+  "地理": { doc: "教案_地理.docx", ppt: "课件_地理.pptx" },
+  "语文": { doc: "教案_语文.docx", ppt: "课件_语文.pptx" },
+  "政治,信息技术": { doc: "教案_政治+信息技术.docx", ppt: "课件_政治+信息技术.pptx" },
+  "政治,地理": { doc: "教案_政治+地理.docx", ppt: "课件_政治+地理.pptx" },
+  "政治,语文": { doc: "教案_政治+语文.docx", ppt: "课件_政治+语文.pptx" },
+  "信息技术,地理": { doc: "教案_信息技术+地理.docx", ppt: "课件_信息技术+地理.pptx" },
+  "信息技术,语文": { doc: "教案_信息技术+语文.docx", ppt: "课件_信息技术+语文.pptx" },
+  "地理,语文": { doc: "教案_地理+语文.docx", ppt: "课件_地理+语文.pptx" },
+  "政治,信息技术,地理": { doc: "教案_政治+信息技术+地理.docx", ppt: "课件_政治+信息技术+地理.pptx" },
+  "政治,信息技术,语文": { doc: "教案_政治+信息技术+语文.docx", ppt: "课件_政治+信息技术+语文.pptx" },
+  "政治,地理,语文": { doc: "教案_政治+地理+语文.docx", ppt: "课件_政治+地理+语文.pptx" },
+  "信息技术,地理,语文": { doc: "教案_信息技术+地理+语文.docx", ppt: "课件_信息技术+地理+语文.pptx" },
+  "政治,信息技术,地理,语文": { doc: "教案_政治+信息技术+地理+语文.docx", ppt: "课件_政治+信息技术+地理+语文.pptx" }
+};
 
 function getSelected() {
   return Array.from(document.querySelectorAll('#subjectPills input:checked')).map(i => i.value);
@@ -63,7 +96,23 @@ function updateCombo() {
   const sortedSel = order.filter(s => sel.includes(s));
   const key = sortedSel.join(",");
   const issue = issueMap[key] || "当前组合暂无预设议题，试试增加或减少一个学科。";
-  document.getElementById('issueBox').innerHTML = "<strong>生成议题：</strong>" + issue;
+
+  const lensText = sortedSel.length
+    ? sortedSel.map(s => `<div class="lens-line">${lensHints[s]}</div>`).join("")
+    : "请戴上至少一副眼镜，开始观察。";
+
+  const warning = sortedSel.length === 1
+    ? `<div class="warn-line">⚠ 单科视角容易盲人摸象，建议戴上至少 2 副眼镜。</div>`
+    : "";
+
+  const badge = badges[sortedSel.length] || badges[0];
+
+  document.getElementById('issueBox').innerHTML = `
+    <div class="issue-main"><strong>生成议题：</strong>${issue}</div>
+    ${lensText}
+    ${warning}
+    <div class="badge-line">🎖 当前探索等级：<strong>${badge}</strong>（已选 ${sortedSel.length} 科）</div>
+  `;
 
   const filtered = cases.filter(c => c.subjects.some(s => sel.includes(s)));
   const grid = document.getElementById('cardGrid');
@@ -77,6 +126,30 @@ function updateCombo() {
 
   if (filtered.length === 0) {
     grid.innerHTML = "<p style='color:#888;'>当前组合暂无匹配案例，请调整学科选择。</p>";
+  }
+
+  const labelEl = document.getElementById('downloadComboLabel');
+  const docBtn = document.getElementById('downloadDocBtn');
+  const pptBtn = document.getElementById('downloadPptBtn');
+
+  if (sortedSel.length === 0) {
+    labelEl.textContent = "当前组合：请先选择至少一科";
+    docBtn.removeAttribute('href');
+    pptBtn.removeAttribute('href');
+    docBtn.classList.add('disabled');
+    pptBtn.classList.add('disabled');
+  } else {
+    const res = resourceMap[key];
+    labelEl.textContent = "当前组合：" + sortedSel.join(" + ");
+    if (res) {
+      docBtn.href = res.doc;
+      pptBtn.href = res.ppt;
+    } else {
+      docBtn.href = "#";
+      pptBtn.href = "#";
+    }
+    docBtn.classList.remove('disabled');
+    pptBtn.classList.remove('disabled');
   }
 }
 
