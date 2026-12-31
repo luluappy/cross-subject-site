@@ -28,6 +28,52 @@ const cases = [
     title: "“秃头悖论”与量变质变：跨学科思维训练",
     desc: "政治（哲学）提供量变质变规律，语文提供悖论叙事分析，信息技术可用AI模拟渐变过程。",
     subjects: ["政治", "语文", "信息技术"]
+  },
+  // 以下补全不含政治的组合案例
+  {
+    title: "数字地图与空间叙事：技术如何重塑地方想象",
+    desc: "地理视角理解空间数据与区域差异，信息技术视角解析地图可视化与数据处理，语文视角分析空间叙事与地方书写。",
+    subjects: ["信息技术", "地理", "语文"]
+  },
+  {
+    title: "一方水土一方言：地域文化的书写与传播",
+    desc: "地理视角看地域文化形成的自然与人文条件，语文视角品味方言文学与表达特色。",
+    subjects: ["地理", "语文"]
+  },
+  {
+    title: "算法推荐与信息茧房",
+    desc: "信息技术视角解析推荐算法机制，语文视角分析信息茧房下的表达窄化与公共说理困境。",
+    subjects: ["信息技术", "语文"]
+  },
+  {
+    title: "数据中心选址与区域能源禀赋",
+    desc: "地理视角分析气候、能源与土地条件，信息技术视角理解算力基础设施与网络时延要求。",
+    subjects: ["信息技术", "地理"]
+  },
+  {
+    title: "数字时代的公共表达与技术边界",
+    desc: "信息技术视角理解平台架构与数据流动，政治视角讨论法治边界与公民权利。",
+    subjects: ["信息技术"]
+  },
+  {
+    title: "自然地理与区域文化差异",
+    desc: "地理视角分析地形、气候对区域发展的影响，理解空间差异与因地制宜。",
+    subjects: ["地理"]
+  },
+  {
+    title: "语言的公共说理与逻辑表达",
+    desc: "语文视角训练概念界定、论证结构与公共表达，提升复杂议题下的说理能力。",
+    subjects: ["语文"]
+  },
+  {
+    title: "国家治理与总体国家安全观",
+    desc: "政治视角理解国家安全体系、法治边界与公共治理的价值方向。",
+    subjects: ["政治"]
+  },
+  {
+    title: "四科协同：复杂社会议题的全景分析",
+    desc: "政治定方向、信息技术析机制、地理看落地、语文促表达，四副眼镜共同审视同一个真实议题。",
+    subjects: ["政治", "信息技术", "地理", "语文"]
   }
 ];
 
@@ -114,7 +160,7 @@ function updateCombo() {
     <div class="badge-line">🎖 当前探索等级：<strong>${badge}</strong>（已选 ${sortedSel.length} 科）</div>
   `;
 
-  const filtered = cases.filter(c => c.subjects.every(s => sel.includes(s)));
+const filtered = cases.filter(c => c.subjects.every(s => sel.includes(s)));
   const grid = document.getElementById('cardGrid');
   grid.innerHTML = filtered.map(c => `
     <div class="card">
