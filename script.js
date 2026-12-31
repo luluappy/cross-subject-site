@@ -32,14 +32,24 @@ const cases = [
 ];
 
 const issueMap = {
+  "政治": "国家安全与公共治理，政治视角如何定方向？",
+  "信息技术": "数据与算法时代，技术如何既赋能又守界？",
+  "地理": "资源、空间与区域差异，地理视角怎么看？",
+  "语文": "公共说理与议题表达，语文视角怎么讲清楚？",
   "政治,信息技术": "人工智能时代，如何守护数据安全与国家安全？",
   "政治,地理": "从“沙进人退”到“绿进沙退”，区域治理靠什么？",
   "政治,语文": "传统文化如何实现创造性转化与创新性发展？",
+  "信息技术,地理": "数字技术如何改变区域资源配置与空间治理？",
+  "信息技术,语文": "AI可以生成答案，但能生成判断力吗？",
+  "地理,语文": "一方水土一方言：地域文化如何被书写与传播？",
   "政治,信息技术,地理": "技术赋能下，区域协调发展面临哪些新机遇与新挑战？",
   "政治,信息技术,语文": "AI可以生成答案，但能生成判断力吗？",
   "政治,地理,语文": "一条中轴线，如何串联历史记忆、空间规划与文化表达？",
+  "信息技术,地理,语文": "数字地图与空间叙事：技术如何重塑我们对地方的想象？",
   "政治,信息技术,地理,语文": "面对真实复杂的社会议题，四科视角如何协同发力？"
 };
+
+const order = ["政治", "信息技术", "地理", "语文"];
 
 function getSelected() {
   return Array.from(document.querySelectorAll('#subjectPills input:checked')).map(i => i.value);
@@ -50,8 +60,9 @@ function updateCombo() {
   const comboText = sel.length ? sel.join(" + ") : "请至少选择一科";
   document.getElementById('comboOutput').textContent = "当前组合：" + comboText;
 
-  const key = sel.sort().join(",");
-  const issue = issueMap[key] || "尝试增加或减少学科，观察议题视角的变化。";
+  const sortedSel = order.filter(s => sel.includes(s));
+  const key = sortedSel.join(",");
+  const issue = issueMap[key] || "当前组合暂无预设议题，试试增加或减少一个学科。";
   document.getElementById('issueBox').innerHTML = "<strong>生成议题：</strong>" + issue;
 
   const filtered = cases.filter(c => c.subjects.some(s => sel.includes(s)));
